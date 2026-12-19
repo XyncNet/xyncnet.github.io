@@ -67,6 +67,30 @@ export const faq: Record<Id, Answer[]> = {
       ["Гарантирует ли постоянный финский IP доступ к Claude из России?", "Does a static Finnish IP guarantee access to Claude from Russia?"],
       ["Нет. При подключении через Хельсинки внешний IP остаётся постоянным. Доступ к Claude зависит от региональных правил Anthropic, и постоянный адрес не исключает блокировку.", "No. The Helsinki server keeps the same public IP. Access to Claude depends on Anthropic’s regional policies, and a static IP cannot prevent account restrictions."],
     ],
+    [
+      ["Будет ли работать VPN при ограничениях оператора?", "Will XyncVPN work on a restricted network?"],
+      ["Для обоих направлений нужен доступ к серверу в Санкт-Петербурге по IKEv2. Если сеть блокирует этот адрес или протокол, подключение не установится.", "Both routes require IKEv2 access to the Saint Petersburg server. The connection cannot be established if the network blocks the address or protocol."],
+    ],
+    [
+      ["Можно ли использовать оба направления на нескольких устройствах?", "Can I use both routes on multiple devices?"],
+      ["Да. Получите отдельные данные для каждого устройства и направления. Один логин на двух устройствах приводит к разрывам соединения. Ненужный профиль можно удалить в боте.", "Yes. Get separate credentials for each device and route. Sharing a login between devices causes disconnections. Remove unused profiles in the bot."],
+    ],
+    [
+      ["Что будет, когда неделя закончится?", "What happens when my week ends?"],
+      ["За сутки бот напомнит о продлении. Если срок закончится, VPN отключится. После продления за счёт недели из запаса снова заработают прежние настройки.", "The bot sends a reminder one day before expiry. The VPN stops when time runs out. Renew with a saved week to reconnect with your existing settings."],
+    ],
+    [
+      ["Как защищено подключение?", "How is the connection protected?"],
+      ["XyncVPN использует IKEv2/IPsec и поддерживает AES-256-GCM. Алгоритм шифрования согласуют устройство и сервер. На устройствах Apple профиль подписан. Ссылка на него содержит пароль и действует сутки. Никому её не пересылайте.", "XyncVPN uses IKEv2/IPsec and supports AES-256-GCM. Your device and the server negotiate the encryption algorithm. The Apple profile is signed. The link contains your password and expires in 24 hours. Keep it private."],
+    ],
+    [
+      ["Нужно ли заново включать VPN при смене сети на iPhone?", "Do I need to reconnect when switching networks on iPhone?"],
+      ["При смене Wi-Fi на мобильную сеть IKEv2 поддерживает перенос соединения с помощью MOBIKE. Если в новой сети VPN недоступен, проверьте подключение в настройках.", "IKEv2 supports moving a connection from Wi-Fi to mobile data using MOBIKE. If the new network blocks VPN traffic, check your connection in Settings."],
+    ],
+    [
+      ["Что делать, если профиль не скачивается в Telegram?", "What if Telegram won’t download the profile?"],
+      ["В меню «⋯» выберите «Открыть в Safari». На Mac тоже используйте Safari. Если прошли сутки, нажмите «Новая ссылка» в боте.", "Choose Open in Safari in the ⋯ menu. Use Safari on Mac too. If the link is over 24 hours old, tap «Новая ссылка» in the bot to request a new one."],
+    ],
   ],
   play: [
     [

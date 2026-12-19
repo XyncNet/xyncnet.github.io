@@ -15,6 +15,7 @@ import Inbox from "@/templates/MailPage/Inbox";
 import mail from "@/templates/MailPage/MailPage.module.sass";
 import {categories, Id, ids, projects, support, telegram} from "./projects";
 import {faq} from "./faq";
+import VpnDirections, {VpnGuides} from "./Vpn";
 import Metadata, {path, paySite, site} from "./Metadata";
 
 const payHost = process.env.NEXT_PUBLIC_PAY_SITE === "1";
@@ -65,7 +66,8 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
   }
 
   const actions = project && <div className={cn(mail.cta, "actions")}>
-    {project.actions.map(([href, r, e], j) => <a key={href} className={j ? mail.link : cn("button", mail.button)}
+    {project.actions.map(([href, r, e], j) => <a key={href} className={j && href !== "#vpn" ? mail.link : cn("button", mail.button)}
+      style={href === "#vpn" ? {["--badge" as string]: project.color} : undefined}
       href={href.startsWith("/papers") ? href + "." + language + ".pdf" : href}
       {...(href.startsWith("https://") ? external : {})}>
       <span>{t(r, e)}</span>
@@ -80,7 +82,9 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
     <header className={cn(header.header, {[header.visible]: scrolled})}>
       <div className={cn("container-wide", header.container)}>
         <Logo className={header.logo} href={home} product={project} onClick={() => setOpen(false)}/>
-        <a className="language" href={alternate} hrefLang={t("en", "ru")}
+        <a className="language" href={alternate} onClick={event => {
+          if (id === "vpn") event.currentTarget.hash = location.hash;
+        }} hrefLang={t("en", "ru")}
           aria-label={t("Switch to English", "Переключить на русский")}>{t("EN", "RU")}</a>
         <button className={cn(menu.burger, {[menu.active]: open})} aria-expanded={open}
           aria-label={t("Меню решений", "Solutions menu")} onClick={() => setOpen(!open)}>
@@ -148,6 +152,7 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
       )}
       <div className="container">
         {project && id ? <>
+          {id === "vpn" && <VpnDirections ru={ru}/>}
           <div id="features" className="section cards">
             {project.features.map(([heading, body], index) =>
               <Card key={heading[0]} color={["#54C310", "#EB5BE4", "#EBB15B"][index]} innerCardClass="card-body">
@@ -158,6 +163,7 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
             <h2 className="h2">{project.guide[i]}</h2>
             <ol>{project.steps.map(step => <li key={step[0]}>{step[i]}</li>)}</ol>
           </section>
+          {id === "vpn" && <VpnGuides ru={ru}/>}
           <section id="faq" className="section split">
             <h2 className="h2">{t("Вопросы о ", "About ")}{project.name}</h2>
             <div>{faq[id].map(([question, answer]) =>

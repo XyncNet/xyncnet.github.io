@@ -121,19 +121,19 @@ export const projects: Record<Id, Project> = {
   vpn: {
     name: "XyncVPN", category: "tools", figure: 8, color: "#54B3B0",
     summary: ["VPN с постоянными IP в России и Финляндии", "VPN with static IPs in Russia and Finland"],
-    intro: ["В поездке подключайтесь через Санкт-Петербург, чтобы пользоваться российскими сервисами. Из России выбирайте Хельсинки для доступа к сайтам с региональными ограничениями.", "When abroad, connect via Saint Petersburg to use Russian services. From Russia, choose Helsinki to reach sites with regional restrictions."],
+    intro: ["Выберите постоянный IP в Санкт-Петербурге для российских сервисов за границей или в Хельсинки для доступа к сайтам через Европу. Первая неделя на одном устройстве бесплатна.", "Choose a static IP in Saint Petersburg for Russian services abroad or in Helsinki to access sites through Europe. Your first week on one device is free."],
     features: [
-      [["Санкт-Петербург", "Saint Petersburg"], ["Российский IP для банков, маркетплейсов и других сервисов, которые ограничивают доступ из-за рубежа.", "A Russian IP for banks, marketplaces and other services that limit access from abroad."]],
-      [["Хельсинки", "Helsinki"], ["Трафик проходит через сервер в России и выходит в интернет в Финляндии. Сайты видят финский IP.", "Your connection passes through the Russian server and reaches the internet in Finland. Sites see a Finnish IP."]],
-      [["Постоянный IP", "Static IP"], ["У каждого сервера свой постоянный IP. Даже через месяц при подключении к тому же серверу сайты увидят тот же адрес. Удобно для сервисов со списком разрешённых IP.", "Each server has a fixed IP. Reconnect to the same server a month later and websites will see the same address. This is useful for services with IP allowlists."]],
+      [["Постоянный IP", "Static IP"], ["У каждого сервера свой адрес. Даже через месяц при подключении к тому же серверу сайты увидят тот же IP. Это удобно, если рабочий сервис требует заранее указать разрешённый адрес.", "Each server has its own address. Even a month later, reconnecting to the same server gives you the same public IP. This is useful for work services with IP allowlists."]],
+      [["Встроенный VPN", "Built-in VPN"], ["iPhone, iPad, Mac, Windows 10 и 11 и Android 11+ поддерживают IKEv2 без отдельного приложения. На старых версиях Android можно использовать strongSwan.", "iPhone, iPad, Mac, Windows 10 and 11 and Android 11+ support IKEv2 without another app. On older Android versions you can use strongSwan."]],
+      [["Два профиля", "Two profiles"], ["На одном телефоне можно держать оба профиля и переключаться между ними в настройках VPN. Для каждой страны и каждого устройства бот выдаёт отдельные данные.", "Keep both profiles on one phone and switch between them in VPN settings. The bot provides separate credentials for each device and exit country."]],
     ],
-    guide: ["Как подключить устройство", "Connecting a device"],
+    guide: ["Как подключить XyncVPN", "How to set up XyncVPN"],
     steps: [
-      ["Откройте @backInTheUSSRbot и нажмите «Старт». Для российского IP сразу выберите устройство.", "Start @backInTheUSSRbot. For a Russian IP, select your device in the first menu."],
-      ["Для финского IP сначала нажмите «Через Финляндию», затем выберите устройство. Два профиля можно установить рядом.", "For a Finnish IP, first tap «Через Финляндию» and then select your device. Both profiles can coexist."],
-      ["Настройте встроенный VPN на iPhone, iPad, Mac, Android или Windows по инструкции бота. Для каждой страны и устройства нужны отдельные данные. Финский профиль помечен FI.", "Follow the bot’s guide to configure built-in VPN on iPhone, iPad, Mac, Android or Windows. Each device and exit needs separate credentials. The Finnish profile is marked FI."],
+      ["Запустите @backInTheUSSRbot. Для российского IP выберите устройство в первом меню. Для финского сначала нажмите «Через Финляндию».", "Start @backInTheUSSRbot. For a Russian IP, select a device in the first menu. For a Finnish IP, tap «Через Финляндию» (Via Finland) first."],
+      ["На iPhone, iPad и Mac установите профиль по ссылке из бота. На Android и Windows введите данные вручную. Подробные шаги и видео для каждого устройства — ниже.", "Install the profile from the bot’s link on iPhone, iPad or Mac. Enter the settings manually on Android or Windows. Follow the steps and videos below."],
+      ["Включите «ru.xync.net» или «ru.xync.net FI» в настройках VPN. Пока профиль активен, трафик устройства идёт через выбранный сервер.", "Enable “ru.xync.net” or “ru.xync.net FI” in VPN settings. While the profile is active, device traffic goes through the selected server."],
     ],
-    actions: [["https://t.me/backInTheUSSRbot", "Подключить VPN", "Get VPN"], ["https://ru.xync.net/#guides", "Видеоинструкции", "Video guides (RU)"]],
+    actions: [["#ru", "Российский IP", "Russian IP"], ["#vpn", "Европейский IP", "European IP"], ["#guides", "Инструкции", "Setup guides"]],
     related: ["mail", "pay", "atm"],
   },
   play: {
