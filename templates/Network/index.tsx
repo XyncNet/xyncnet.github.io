@@ -1,182 +1,177 @@
-import Head from "next/head";
-import {CSSProperties, useEffect, useState} from "react";
-import {app, categories, Id, ids, projects, support} from "./projects";
+import {useEffect, useState} from "react";
+import Image from "next/image";
+import cn from "classnames";
+import {useScrollPosition} from "@n8tb1t/use-scroll-position";
+import {Parallax} from "react-scroll-parallax";
+import Card from "@/components/Card";
+import Logo, {Wordmark} from "@/components/Logo";
+import Scroll from "@/components/Scroll";
+import header from "@/components/Header/Header.module.sass";
+import menu from "@/components/Header/Menu/Menu.module.sass";
+import footer from "@/components/Footer/Footer.module.sass";
+import {Figures} from "@/templates/HomePage/Main";
+import main from "@/templates/HomePage/Main/Main.module.sass";
+import Inbox from "@/templates/MailPage/Inbox";
+import mail from "@/templates/MailPage/MailPage.module.sass";
+import {categories, Id, ids, projects, support, telegram} from "./projects";
+import {faq} from "./faq";
+import Metadata, {path, paySite, site} from "./Metadata";
 
-const site = "https://xync.net";
-const paySite = "https://pay.xync.net";
 const payHost = process.env.NEXT_PUBLIC_PAY_SITE === "1";
-const paths = {
-  arrow: "M5 12h14m-6-6 6 6-6 6",
-  external: "M5 19 19 5M6 5h13v13",
-  down: "M12 4v16m-7-7 7 7 7-7",
-  chevron: "m6 9 6 6 6-6",
-  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z",
-  menu: "M3 7h18M3 17h18",
-  close: "m5 5 14 14M5 19 19 5",
-  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-};
-function Icon({name}: {name: keyof typeof paths}) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
-    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
-}
-
-function artwork(id: Id): CSSProperties {
-  const {icon, color} = projects[id];
-  return {"--accent": color, "--position": `${icon % 3 * 50}% ${Math.floor(icon / 3) * 50}%`} as CSSProperties;
-}
-
-type Lang = "ru" | "en";
+const external = {target: "_blank", rel: "noopener noreferrer"};
 type Filter = keyof typeof categories | "all";
 
-export default function Network({id, language}: {id?: Id; language?: Lang}) {
-  const [lang, setLang] = useState<Lang>(language || "ru");
+export default function Network({id, language = "ru"}: {id?: Id; language?: "ru" | "en"}) {
   const [filter, setFilter] = useState<Filter>("all");
   const [legacyWallet, setLegacyWallet] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const [dropdown, setDropdown] = useState(false);
-  const ru = lang === "ru";
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const ru = language === "ru";
   const i = ru ? 0 : 1;
   const project = id && projects[id];
   const t = (r: string, e: string) => ru ? r : e;
+  const home = (payHost ? site : "") + path(ru);
+  const all = t("Все проекты", "All projects");
+  const catalog = (id ? home : "") + "#projects";
+  const alternate = id === "pay" && !payHost ? path(!ru) + "pay/" : path(!ru, id);
+  const url = (key: Id) => key === "pay" ? paySite + path(ru) : home + key + "/";
+  const visible = ids.filter(key => filter === "all" || projects[key].category === filter);
 
-  function selectLanguage(value: Lang) {
-    setLang(value);
-    document.documentElement.lang = value;
-    try {localStorage.setItem("locale", value);} catch {}
-  }
-
+  useScrollPosition(({currPos}) => setScrolled(currPos.y <= -2));
   useEffect(() => {
-    let saved = null;
-    try {saved = localStorage.getItem("locale");} catch {}
     if (payHost) {
       try {setLegacyWallet(Boolean(localStorage.getItem("w3")));} catch {}
     }
-    const pref = language || new URLSearchParams(location.search).get("lang") || saved;
-    selectLanguage(pref === "en" ? "en" : "ru");
+    const lang = new URLSearchParams(location.search).get("lang");
+    if ((lang === "en" || lang === "ru") && lang !== language) location.replace(alternate + location.hash);
     const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {setDropdown(false); setMenu(false);}
+      if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
-  }, [language]);
-
-  const network = (path: string) => payHost ? `${site}${path}?lang=${lang}` : path;
-  const home = !id && !language ? "" : network("/");
-  const url = (key: Id) => key === "pay" && process.env.NODE_ENV === "production"
-    ? paySite + "/?lang=" + lang : network("/" + key + "/");
-  const canonical = id === "pay" ? paySite + "/" : site + (id ? "/" + id + "/" : "/");
-  const tagline = t("Платежи, блокчейн, VPN, почта и другие сервисы для жизни и бизнеса.",
-    "Payments, blockchain, VPN, email and more for everyday life and business.");
-  const title = project ? project.name + " — " + project.summary[i] : "Xync Network — " + t("Все проекты", "All projects");
-  const description = project?.intro[i] || tagline;
-  const logo = <a className="brand" href={home || "/"}><span/>Xync Network</a>;
-  const all = t("Все проекты", "All projects");
-  const visible = ids.filter(key => filter === "all" || projects[key].category === filter);
+  }, [alternate, language]);
 
   function cards(items: Id[]) {
     return <div className="cards">{items.map(key => {
       const p = projects[key];
-      return <a className="card" key={key} href={url(key)} style={artwork(key)}>
-        <div className="art" aria-hidden="true"/>
-        <h3>{p.name}</h3>
-        <p>{p.summary[i]}</p>
-        <span className="cardLink">{t("Подробнее", "Learn more")} <Icon name="arrow"/></span>
-        {key === "ai" && <small>{t("В планах", "Planned")}</small>}
-      </a>;
+      return (
+        <Card key={key} url={url(key)} className="project-card" innerCardClass="card-body" color={p.color}>
+          <h3><span className="sr">{p.name}</span><span aria-hidden="true"><Wordmark product={p}/></span></h3>
+          <p>{p.summary[i]}</p>
+          <span className="more">{key === "ai" ? t("В планах", "Planned") : t("Подробнее", "Learn more")} ↗</span>
+        </Card>
+      );
     })}</div>;
   }
 
+  const actions = project && <div className={cn(mail.cta, "actions")}>
+    {project.actions.map(([href, r, e], j) => <a key={href} className={j ? mail.link : cn("button", mail.button)}
+      href={href.startsWith("/papers") ? href + "." + language + ".pdf" : href}
+      {...(href.startsWith("https://") ? external : {})}>
+      <span>{t(r, e)}</span>
+    </a>)}
+    {legacyWallet && <a className={cn(mail.link, "wallet")} href="/web3">
+      {t("Открыть Web3-кошелёк на этом устройстве", "Open the Web3 wallet on this device")}
+    </a>}
+  </div>;
+
   return <>
-    <Head>
-      <title>{title}</title>
-      <meta name="description" content={description}/>
-      <link rel="canonical" href={canonical}/>
-      <meta property="og:type" content="website"/>
-      <meta property="og:site_name" content="Xync Network"/>
-      <meta property="og:title" content={title}/>
-      <meta property="og:description" content={description}/>
-      <meta property="og:url" content={canonical}/>
-      <meta property="og:image" content={site + "/network/orbit.webp"}/>
-      <meta name="twitter:card" content="summary_large_image"/>
-    </Head>
-    <header>
-      <div className="wrap bar">
-        {logo}
-        <nav className={menu ? "open" : ""} onClick={() => setMenu(false)}>
-          <div className="chooser" onBlur={e => {
-            if (!e.currentTarget.contains(e.relatedTarget)) setDropdown(false);
-          }}>
-            <button className="desktop" aria-expanded={dropdown} onClick={() => setDropdown(!dropdown)}>
-              {t("Проекты", "Projects")} <Icon name="chevron"/>
-            </button>
-            <a className="mobile" href={home + "#projects"} onClick={() => setFilter("all")}>{all}</a>
-            {dropdown && <div className="dropdown">
-              <a href={home + "#projects"} onClick={() => {setFilter("all"); setDropdown(false);}}><Icon name="grid"/>{all}</a>
-              {ids.map(key => <a key={key} style={artwork(key)} href={url(key)}>
-                <span className="art"/>{projects[key].name}
-              </a>)}
-            </div>}
-          </div>
-          <a href={home + "#about"}>{t("О компании", "About")}</a>
-          <a href="#contacts">{t("Контакты", "Contact")}</a>
-        </nav>
-        <div className="controls">
-          <button className="language" onClick={() => selectLanguage(ru ? "en" : "ru")}
-            aria-label={t("Switch to English", "Переключить на русский")}><Icon name="globe"/>{lang.toUpperCase()}</button>
-          <a className="launch" href={app}><span>{t("Открыть", "Open")} </span>XyncPay <Icon name="external"/></a>
-          <button className="mobile toggle" aria-expanded={menu} aria-label={t("Меню", "Menu")} onClick={() => setMenu(!menu)}>
-            <Icon name={menu ? "close" : "menu"}/>
-          </button>
-        </div>
+    <Metadata id={id} ru={ru}/>
+    <header className={cn(header.header, {[header.visible]: scrolled})}>
+      <div className={cn("container-wide", header.container)}>
+        <Logo className={header.logo} href={home} product={project} onClick={() => setOpen(false)}/>
+        <a className="language" href={alternate} hrefLang={t("en", "ru")}
+          aria-label={t("Switch to English", "Переключить на русский")}>{t("EN", "RU")}</a>
+        <button className={cn(menu.burger, {[menu.active]: open})} aria-expanded={open}
+          aria-label={t("Меню проектов", "Project menu")} onClick={() => setOpen(!open)}>
+          <span/><span/>
+        </button>
+        <a className="button launch" href={telegram} {...external}
+          aria-label={t("Открыть XyncPay в Telegram", "Open XyncPay in Telegram")}><span>APP</span></a>
       </div>
+      {open && <nav className="directory" onClick={() => setOpen(false)}>
+        <div className="container">
+          <div className="nav-links">
+            <a href={catalog} onClick={() => setFilter("all")}>{all}</a>
+            <a href={home + "#about"}>{t("О компании", "About")}</a>
+            <a href="#contacts">{t("Контакты", "Contact")}</a>
+          </div>
+          <div className="nav-projects">{ids.map(key =>
+            <a key={key} href={url(key)}><Wordmark product={projects[key]}/></a>
+          )}</div>
+        </div>
+      </nav>}
     </header>
     <main>
-      {project && id ? <>
-        <section className="wrap product" style={artwork(id)}>
-          <div>
-            <a className="back" href={home + "#projects"}><Icon name="arrow"/>{all}</a>
-            <h1>{project.name}</h1>
-            {id === "ai" && <small>{t("В планах", "Planned")}</small>}
-            <p>{description}</p>
-            <div className="actions">
-              {project.actions.map(([href, r, e], j) => <a key={href} className={j ? "secondary" : "primary"}
-                href={href.startsWith("/papers") ? href + "." + lang + ".pdf" : href}>
-                {t(r, e)}<Icon name={href.startsWith("#") ? "down" : "external"}/>
-              </a>)}
+      {!project || id === "pay" ? (
+        <section className={cn("section", main.section, "network-main")}>
+          <div className="container">
+            <div className={cn(main.head, main[language])}>
+              <div className={main.stage}>
+                {project ? t("Платёжная система в Telegram", "Payment system in Telegram")
+                  : t("Сервисы для жизни и бизнеса", "Services for everyday life and business")}
+              </div>
+              <h1 className={cn("h1", main.title)}>{project ? project.name : "Xync Network"}</h1>
+              <p className={main.info}>{project
+                ? t("Отправляйте переводы, обменивайте валюту и запрашивайте оплату в Telegram.",
+                    "Send money, exchange currencies and request payments in Telegram.")
+                : t("Платежи, блокчейн, VPN, почта и игры в Telegram.",
+                    "Payments, blockchain, VPN, email and games in Telegram.")}</p>
+              {actions || <a className="button explore" href="#projects" onClick={() => setFilter("all")}>
+                <span>{all} ↓</span>
+              </a>}
             </div>
-            {legacyWallet && <a className="wallet" href="/web3">
-              {t("Открыть Web3-кошелёк на этом устройстве", "Open the Web3 wallet on this device")} →
-            </a>}
+            <Figures/>
+            <Scroll className={main.scroll} title={project ? t("Возможности", "Features") : all}
+              onScroll={() => document.getElementById(project ? "features" : "projects")?.scrollIntoView()}/>
           </div>
-          <div className="art" aria-hidden="true"/>
         </section>
-        <div className="wrap">
-          <div className="features">{project.features.map(([heading, body]) =>
-            <section key={heading[0]}><h2>{heading[i]}</h2><p>{body[i]}</p></section>)}</div>
-          <section id="guide" className="split">
-            <h2>{project.guide[i]}</h2>
+      ) : (
+        <section className={cn("section", mail.hero, "product")}>
+          {id === "mail" && <div className={mail.glow}/>}
+          <div className={cn("container", mail.heroContainer)}>
+            <div>
+              <a className="back" href={catalog}>← {all}</a>
+              <h1 className={cn("h1", mail.title)}>{id === "mail" ? <>
+                {t("Своя почта ", "Your own ")}<span className={mail.accent}>@xync.net</span>
+                {t(" прямо в Telegram", " email right in Telegram")}
+              </> : project.name}</h1>
+              <p className={mail.info}>{project.intro[i]}</p>
+              {actions}
+            </div>
+            {id === "mail" ? <Inbox ru={ru}/> :
+              <Parallax rotate={[-4, 15]} speed={1} className="figure">
+                <Image width={800} height={800} priority src={"/images/figures/figure-" + project.figure + ".png"} alt=""/>
+              </Parallax>}
+          </div>
+        </section>
+      )}
+      <div className="container">
+        {project && id ? <>
+          <div id="features" className="section cards">
+            {project.features.map(([heading, body], index) =>
+              <Card key={heading[0]} color={["#54C310", "#EB5BE4", "#EBB15B"][index]} innerCardClass="card-body">
+                <h2 className="h4">{heading[i]}</h2><p>{body[i]}</p>
+              </Card>)}
+          </div>
+          <section id="guide" className="section split">
+            <h2 className="h2">{project.guide[i]}</h2>
             <ol>{project.steps.map(step => <li key={step[0]}>{step[i]}</li>)}</ol>
           </section>
-          <section className="related">
-            <h2>{t("Другие проекты", "Related projects")}</h2>
+          <section id="faq" className="section split">
+            <h2 className="h2">{t("Вопросы о ", "About ")}{project.name}</h2>
+            <div>{faq[id].map(([question, answer]) =>
+              <details key={question[0]}><summary className="h4">{question[i]}</summary><p>{answer[i]}</p></details>
+            )}</div>
+          </section>
+          <section className="section related">
+            <h2 className="h2">{t("Другие проекты", "Related projects")}</h2>
             {cards(project.related)}
           </section>
-        </div>
-      </> : <>
-        <section className="wrap hero">
-          <div className="orbit" aria-hidden="true"/>
-          <div className="intro">
-            <h1>Xync <span>Network</span></h1>
-            <p>{tagline}</p>
-            <a className="primary" href="#projects" onClick={() => setFilter("all")}>
-              {t("Смотреть проекты", "Explore projects")} <Icon name="down"/>
-            </a>
-          </div>
-        </section>
-        <div className="wrap">
-          <section id="projects">
+        </> : <>
+          <section id="projects" className="section">
             <div className="toolbar">
-              <h2>{t("Проекты", "Projects")} <sup aria-live="polite">{visible.length}</sup></h2>
+              <h2 className="h2">{t("Проекты", "Projects")}</h2>
               <div className="filters" role="group" aria-label={t("Категория", "Category")}>
                 {(["all", ...Object.keys(categories)] as Filter[]).map(key =>
                   <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
@@ -186,25 +181,25 @@ export default function Network({id, language}: {id?: Id; language?: Lang}) {
             </div>
             {cards(visible)}
           </section>
-          <section id="about" className="split">
-            <h2>{t("О компании", "About us")}</h2>
+          <section id="about" className="section split">
+            <h2 className="h2">{t("О компании", "About us")}</h2>
             <div>
-              <p>{t("Xync Network объединяет сервисы для платежей, связи и работы в Telegram. В основе платёжного направления — XyncPay и блокчейн XyncNet. Клиентам XyncPay также доступны снятие наличных через XyncATM и почта XyncMail.",
-              "Xync Network builds payment, connectivity and productivity services for Telegram. XyncPay and the XyncNet blockchain power our payment services. XyncPay customers can also use XyncATM for cash withdrawals and XyncMail for email.")}</p>
-              <p>{t("У каждого проекта свой способ входа. XyncVPN и FireWall запускаются через ботов, XyncP2P работает в Chrome, а Lead Sniper помогает командам следить за заявками в чатах.",
-              "Each project has its own entry point. XyncVPN and FireWall start in Telegram bots, XyncP2P runs in Chrome, and Lead Sniper helps teams monitor customer requests in chats.")}</p>
+              <p>{t("Xync Network объединяет сервисы для платежей, связи и работы в Telegram. Транзакции XyncPay обрабатывает блокчейн XyncNet. Клиентам XyncPay также доступны снятие наличных через XyncATM и почта XyncMail.",
+              "Xync Network builds payment, connectivity and productivity services for Telegram. The XyncNet blockchain processes XyncPay transactions. XyncPay customers can also use XyncATM for cash withdrawals and XyncMail for email.")}</p>
+              <p>{t("XyncVPN и игра FireWall запускаются через Telegram-ботов. XyncP2P работает в Chrome, а Lead Sniper помогает командам следить за заявками в чатах.",
+              "XyncVPN and FireWall start in Telegram bots. XyncP2P runs in Chrome, and Lead Sniper helps teams monitor customer requests in chats.")}</p>
             </div>
           </section>
-        </div>
-      </>}
+        </>}
+      </div>
     </main>
-    <footer id="contacts">
-      <div className="wrap">
+    <footer id="contacts" className={footer.footer}>
+      <div className="container">
         <div className="foot">
-          {logo}
-          <a href={home + "#projects"} onClick={() => setFilter("all")}>{all}</a>
+          <Logo href={home}/>
+          <a href={catalog} onClick={() => setFilter("all")}>{all}</a>
           <a href="mailto:support@xync.net">support@xync.net</a>
-          <a href={support}>Telegram <Icon name="external"/></a>
+          <a href={support} {...external}>Telegram ↗</a>
         </div>
         <div className="legal">
           <span>© Xync Network</span>

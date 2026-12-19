@@ -1,7 +1,7 @@
 import { Parallax } from "react-scroll-parallax";
 import cn from "classnames";
 import styles from "./Main.module.sass";
-import Image from "@/components/Image";
+import Image from "next/image";
 import Scroll from "@/components/Scroll";
 
 const images = [
@@ -12,6 +12,30 @@ const images = [
     "/images/figures/figure-5.png",
     "/images/figures/figure-6.png",
 ];
+
+export const Figures = () => (
+    <div className={styles.images} aria-hidden="true">
+        <div className={styles.image}>
+            <Image
+                src="/images/lines.svg"
+                width={1578}
+                height={1585}
+                alt=""
+            />
+        </div>
+        {images.map((image, index) => (
+            <Parallax
+                className={styles.image}
+                speed={1}
+                easing="easeInQuad"
+                rotate={index === 2 ? [2, -10] : [-4, 15]}
+                key={index}
+            >
+                <Image src={image} fill alt="" priority={index === 2} />
+            </Parallax>
+        ))}
+    </div>
+);
 
 type MainProps = {
     scrollToRef: any;
@@ -30,27 +54,7 @@ const Main = ({ scrollToRef, t, locale }: MainProps) => (
                     {t("info")}
                 </div>
             </div>
-            <div className={styles.images}>
-                <div className={styles.image}>
-                    <Image
-                        src="/images/lines.svg"
-                        width={1578}
-                        height={1585}
-                        alt="Lines"
-                    />
-                </div>
-                {images.map((image, index) => (
-                    <Parallax
-                        className={styles.image}
-                        speed={1}
-                        easing="easeInQuad"
-                        rotate={index === 2 ? [2, -10] : [-4, 15]}
-                        key={index}
-                    >
-                        <Image src={image} fill alt="Figure" placeholder="blur" blurDataURL={image} />
-                    </Parallax>
-                ))}
-            </div>
+            <Figures/>
             <Scroll
                 className={styles.scroll}
                 title={t("scroll")}

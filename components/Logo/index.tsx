@@ -1,34 +1,35 @@
-import Link from "next/link";
-import { useRouter } from "next/router";
+import {CSSProperties} from "react";
+import Image from "next/image";
 import cn from "classnames";
 import styles from "./Logo.module.sass";
-import Image from "@/components/Image";
+
+type Product = {name: string; color: string};
+
+export function Wordmark({product}: {product?: Product}) {
+  if (!product) {
+    return <Image src="/images/xync-net-white.svg" alt="Xync Network" width={178} height={45} priority/>;
+  }
+  return (
+    <span className={styles.logo} role="img" aria-label={product.name}>
+      <Image src="/images/xync-white.svg" width={146} height={37} alt="" priority/>
+      <span className={styles.badge} style={{"--badge": product.color} as CSSProperties}>
+        <span className="button"><span>{product.name.slice(4).toUpperCase()}</span></span>
+      </span>
+    </span>
+  );
+}
 
 type LogoProps = {
-    className?: string;
-    onClick?: () => void;
+  className?: string;
+  onClick?: () => void;
+  href?: string;
+  product?: Product;
 };
 
-// на странице почты (/mail) вместо «XYNC PAY» — «XYNC MAIL»: вордмарк + плашка в стиле кнопки APP (.button)
-const Logo = ({ className, onClick }: LogoProps) => {
-    const { pathname } = useRouter();
-
-    return (
-        <Link href="/" className={cn(styles.logo, className)} onClick={onClick} as="/">
-            {pathname === "/mail" ? (
-                <>
-                    <Image src="/images/xync-white.svg" width={146} height={37} alt="Xync" />
-                    <span className={styles.badge}>
-                        <span className="button">
-                            <span>mail</span>
-                        </span>
-                    </span>
-                </>
-            ) : (
-                <Image src="/images/logo.png" width={206} height={64} alt="Xync" />
-            )}
-        </Link>
-    );
-};
-
-export default Logo;
+export default function Logo({className, onClick, href = "/", product}: LogoProps) {
+  return (
+    <a href={href} className={cn(styles.logo, className)} onClick={onClick}>
+      <Wordmark product={product}/>
+    </a>
+  );
+}

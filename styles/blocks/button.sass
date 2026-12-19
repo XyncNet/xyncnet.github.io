@@ -19,12 +19,12 @@
         width: 100%
         border-width: 2px
         border-style: solid
-        border-color: $c1
+        border-color: var(--badge, #{$c1})
         border-radius: 4.5px
         transition: 0.2s
         transform: skewX(-20deg)
-        background: $c1
-    &:hover
+        background: var(--badge, #{$c1})
+    &:hover, &:focus-visible, a:hover &, a:focus-visible &
         margin: 0
         &:after
             background: $c1s2

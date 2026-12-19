@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import Inbox from "./Inbox";
 import cn from "classnames";
 import styles from "./MailPage.module.sass";
 import Layout from "@/components/Layout";
@@ -7,12 +7,9 @@ import Item from "@/templates/TechnologyPage/Faq/Item";
 
 import { useTranslation } from "@/contexts/LanguageContext";
 
-const LOGIN_URL = "https://app.xync.net/mail";
 const BOT_URL = "https://t.me/XyncPayBot?startapp";
 
-const NAMES = ["alex", "maria", "trader", "anna.k", "max", "crypto.pro"];
 const COLORS = ["#54C310", "#EB5BE4", "#EBB15B", "#6F5BEB", "#54B3B0", "#54C310"];
-const AVATARS = ["#EBB15B", "#54C310", "#54B3B0"];
 
 // иконки возможностей (stroke, цвет — от карточки)
 const ICONS = [
@@ -24,29 +21,6 @@ const ICONS = [
     "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M11 18h2",
 ];
 
-// печатает имена по очереди: alex@xync.net → maria@xync.net → …
-const useTyping = () => {
-    const [text, setText] = useState("");
-    useEffect(() => {
-        let i = 0,
-            pos = 0,
-            del = false;
-        let timer: ReturnType<typeof setTimeout>;
-        const tick = () => {
-            const w = NAMES[i % NAMES.length];
-            pos += del ? -1 : 1;
-            setText(w.slice(0, pos));
-            let wait = del ? 45 : 95;
-            if (!del && pos === w.length) [del, wait] = [true, 1600];
-            else if (del && pos === 0) [del, i, wait] = [false, i + 1, 300];
-            timer = setTimeout(tick, wait);
-        };
-        timer = setTimeout(tick, 400);
-        return () => clearTimeout(timer);
-    }, []);
-    return text;
-};
-
 const TgIcon = () => (
     <svg className={styles.tg} viewBox="0 0 24 24" aria-hidden>
         <path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.6 14l9-5.7c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/>
@@ -55,7 +29,6 @@ const TgIcon = () => (
 
 const MailPage = () => {
     const { t, locale } = useTranslation();
-    const typed = useTyping();
     const arr = (key: string): any[] => {
         const v = t(key);
         return Array.isArray(v) ? v : [];
@@ -63,7 +36,7 @@ const MailPage = () => {
 
     const cta = (
         <div className={styles.cta}>
-            <a className={cn("button", styles.button)} href={LOGIN_URL}>
+            <a className={cn("button", styles.button)} href={BOT_URL} target="_blank" rel="noopener noreferrer">
                 <span>
                     <TgIcon />
                     {t("mail.login")}
@@ -96,35 +69,7 @@ const MailPage = () => {
                         </div>
                     </div>
 
-                    <div className={styles.mock} aria-hidden>
-                        <div className={styles.claim}>
-                            <b>{typed}</b>
-                            <i className={styles.caret} />
-                            <em>@xync.net</em>
-                            <span className={styles.ok}>✓ {t("mail.free")}</span>
-                        </div>
-                        <div className={styles.list}>
-                            {arr("mail.mails").map(([from, subj, time]: string[], i: number) => (
-                                <div key={from} className={cn(styles.mail, { [styles.unread]: i === 0 })}>
-                                    <div className={styles.ava} style={{ background: AVATARS[i] }}>
-                                        {from[0]}
-                                    </div>
-                                    <div className={styles.mailBody}>
-                                        <div className={styles.mailFrom}>{from}</div>
-                                        <div className={styles.mailSubj}>{subj}</div>
-                                    </div>
-                                    <div className={styles.mailTime}>{time}</div>
-                                </div>
-                            ))}
-                        </div>
-                        <div className={styles.toast}>
-                            <span className={styles.toastIco}>📩</span>
-                            <div>
-                                <b>{t("mail.new_mail")}</b>
-                                <small>Bybit · {arr("mail.mails")[0]?.[1]}</small>
-                            </div>
-                        </div>
-                    </div>
+                    <Inbox ru={locale === "ru"}/>
                 </div>
             </div>
 

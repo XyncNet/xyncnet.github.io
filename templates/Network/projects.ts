@@ -13,7 +13,7 @@ export interface Project {
   name: string;
   category: keyof typeof categories;
   color: string;
-  icon: number;
+  figure: number;
   summary: Text;
   intro: Text;
   features: [Text, Text][];
@@ -24,13 +24,12 @@ export interface Project {
 }
 
 export const support = "https://t.me/XyncPay";
-export const app = "https://app.xync.net";
-const telegram = "https://t.me/XyncPayBot?startapp";
+export const telegram = "https://t.me/XyncPayBot?startapp";
 const openTelegram: Action = [telegram, "Открыть в Telegram", "Open in Telegram"];
 
 export const projects: Record<Id, Project> = {
   pay: {
-    name: "XyncPay", category: "finance", icon: 0, color: "#427dff",
+    name: "XyncPay", category: "finance", figure: 3, color: "#54C310",
     summary: ["Платежи, переводы и обмен валют в Telegram", "Payments, transfers and currency exchange in Telegram"],
     intro: ["Управляйте деньгами в Telegram и браузере. В XyncPay можно пополнить счёт, обменять валюту, отправить перевод или запросить оплату.", "Manage money in Telegram and on the web. Add funds, exchange currencies, send a transfer or request a payment."],
     features: [
@@ -44,11 +43,11 @@ export const projects: Record<Id, Project> = {
       ["В разделе «Балансы» выберите валюту. Если нужно, нажмите «Пополнить» и выберите способ пополнения.", "Select a currency in Balances. If necessary, tap Deposit and choose how to add funds."],
       ["Нажмите «Отправить», укажите получателя и сумму. Сверьте данные, подтвердите перевод и проверьте статус в истории.", "Tap Send, enter the recipient and amount, check the details and confirm. Review the status in History."],
     ],
-    actions: [[app, "Открыть XyncPay", "Open XyncPay"], openTelegram],
+    actions: [openTelegram],
     related: ["atm", "mail", "net"],
   },
   atm: {
-    name: "XyncATM", category: "finance", icon: 1, color: "#16da95",
+    name: "XyncATM", category: "finance", figure: 12, color: "#EBB15B",
     summary: ["Снятие наличных в банкоматах Таиланда", "Cash withdrawals at ATMs in Thailand"],
     intro: ["Снимайте тайские баты с баланса USDT в XyncPay. Бот @THBATMBot подберёт банкомат рядом и покажет условия выдачи для каждого банка.", "Get Thai baht using your XyncPay USDT balance. @THBATMBot finds nearby ATMs and shows each bank’s withdrawal terms."],
     features: [
@@ -62,11 +61,11 @@ export const projects: Record<Id, Project> = {
       ["Сравните банки, маршрут и курс. Выберите доступное предложение и подойдите к банкомату нужного банка.", "Compare banks, directions and rates. Pick an available offer and go to an ATM of that bank."],
       ["Проверьте сумму в THB и списание в USDT. Следуйте подсказкам бота у банкомата и подтверждайте получение только после выдачи денег.", "Review the THB amount and USDT cost. Follow the bot’s prompts at the ATM. Confirm receipt only after collecting the cash."],
     ],
-    actions: [["https://t.me/THBATMBot", "Найти банкомат", "Find an ATM"], [app, "Баланс XyncPay", "XyncPay balance"]],
+    actions: [["https://t.me/THBATMBot", "Найти банкомат", "Find an ATM"], [telegram, "Баланс XyncPay", "XyncPay balance"]],
     related: ["pay", "vpn", "p2p"],
   },
   mail: {
-    name: "XyncMail", category: "tools", icon: 2, color: "#ae60ff",
+    name: "XyncMail", category: "tools", figure: 0, color: "#EB5BE4",
     summary: ["Почта @xync.net внутри XyncPay", "An @xync.net mailbox inside XyncPay"],
     intro: ["Личная почта для клиентов XyncPay. Создайте адрес @xync.net, читайте письма и отвечайте прямо в мини-приложении Telegram.", "Personal email for XyncPay customers. Create an @xync.net address, read messages and reply inside the Telegram mini app."],
     features: [
@@ -76,15 +75,15 @@ export const projects: Record<Id, Project> = {
     ],
     guide: ["Как создать ящик", "Creating a mailbox"],
     steps: [
-      ["Войдите в XyncPay, откройте «Настройки» → «Почта @xync.net» или воспользуйтесь ссылкой выше.", "Sign in to XyncPay and go to Settings → Mail @xync.net, or use the link above."],
+      ["Войдите в XyncPay, откройте «Настройки» → «Почта @xync.net».", "Sign in to XyncPay and go to Settings → Mail @xync.net."],
       ["В разделе «Новый ящик» введите имя до знака @ и дождитесь проверки доступности адреса.", "In New mailbox, enter the part before @ and wait for the availability check."],
       ["Задайте имя отправителя, нажмите «Создать ящик» и выберите новый адрес в списке «Мои ящики».", "Enter a sender name, tap Create mailbox and select the address in My mailboxes."],
     ],
-    actions: [[app + "/mail", "Открыть почту", "Open mail"], openTelegram],
+    actions: [[telegram, "Открыть XyncPay в Telegram", "Open XyncPay in Telegram"]],
     related: ["pay", "vpn", "ls"],
   },
   net: {
-    name: "XyncNet", category: "tech", icon: 3, color: "#24bcff",
+    name: "XyncNet", category: "tech", figure: 9, color: "#9A8AFF",
     summary: ["Блокчейн первого уровня для платежей XyncPay", "Layer 1 blockchain for XyncPay payments"],
     intro: ["XyncNet — платёжный блокчейн первого уровня, на котором основана обработка транзакций XyncPay. Сеть отвечает за учёт балансов и порядок операций.", "XyncNet is the layer 1 payment blockchain behind XyncPay’s transaction processing. It tracks balances and orders transactions."],
     features: [
@@ -102,7 +101,7 @@ export const projects: Record<Id, Project> = {
     related: ["pay", "p2p", "play"],
   },
   p2p: {
-    name: "XyncP2P", category: "finance", icon: 4, color: "#ff942e",
+    name: "XyncP2P", category: "finance", figure: 6, color: "#FF884D",
     summary: ["Поиск и отслеживание сделок на P2P-биржах", "Find and track deals across P2P exchanges"],
     intro: ["Инструменты для P2P-трейдеров. Сравнивайте предложения бирж, фильтруйте объявления по условиям и отслеживайте нужные сделки с помощью расширения Chrome.", "Tools for P2P traders. Compare exchange offers, filter listings by their terms and track deals with the Chrome extension."],
     features: [
@@ -120,7 +119,7 @@ export const projects: Record<Id, Project> = {
     related: ["pay", "atm", "ls"],
   },
   vpn: {
-    name: "XyncVPN", category: "tools", icon: 5, color: "#1fd5cf",
+    name: "XyncVPN", category: "tools", figure: 8, color: "#54B3B0",
     summary: ["VPN с постоянными IP в России и Финляндии", "VPN with static IPs in Russia and Finland"],
     intro: ["В поездке подключайтесь через Санкт-Петербург, чтобы пользоваться российскими сервисами. Из России выбирайте Хельсинки для доступа к сайтам с региональными ограничениями.", "When abroad, connect via Saint Petersburg to use Russian services. From Russia, choose Helsinki to reach sites with regional restrictions."],
     features: [
@@ -138,7 +137,7 @@ export const projects: Record<Id, Project> = {
     related: ["mail", "pay", "atm"],
   },
   play: {
-    name: "XyncPlay", category: "games", icon: 6, color: "#ff51b1",
+    name: "XyncPlay", category: "games", figure: 10, color: "#EE789A",
     summary: ["FireWall — командная стратегия в Telegram на TON", "FireWall, a team strategy game on TON in Telegram"],
     intro: ["Первая игра XyncPlay — FireWall, многопользовательская Tower Defense в Telegram с механикой Play-to-Earn на TON. Защищайте ядро или ищите путь сквозь оборону соперника.", "XyncPlay’s first game is FireWall, a multiplayer tower defense game in Telegram with play-to-earn mechanics on TON. Defend the core or find a way through the opposing team’s defenses."],
     features: [
@@ -156,7 +155,7 @@ export const projects: Record<Id, Project> = {
     related: ["net", "pay", "ai"],
   },
   ls: {
-    name: "XyncLS", category: "tools", icon: 7, color: "#ff5368",
+    name: "XyncLS", category: "tools", figure: 14, color: "#75B7F5",
     summary: ["Lead Sniper — поиск заявок в Telegram-чатах", "Lead Sniper finds customer requests in Telegram chats"],
     intro: ["Lead Sniper помогает менеджерам находить заявки среди сообщений Telegram. Например, обменный пункт может отслеживать запросы на обмен рублей на баты в своём городе.", "Lead Sniper helps teams find customer requests in Telegram messages. A currency exchange, for example, can monitor requests to exchange rubles for baht in its city."],
     features: [
@@ -174,7 +173,7 @@ export const projects: Record<Id, Project> = {
     related: ["p2p", "mail", "ai"],
   },
   ai: {
-    name: "XyncAI", category: "tech", icon: 8, color: "#9181ff",
+    name: "XyncAI", category: "tech", figure: 7, color: "#C193FF",
     summary: ["Единый чат и выбор языковых моделей", "One chat with a choice of language models"],
     intro: ["Планируем объединить языковые модели разных провайдеров в одном чате. Проект на стадии планирования. Чат, каталог и API пока недоступны.", "We plan to bring multiple language model providers into one chat. The project is in planning. Chat, catalog and API access are not yet available."],
     features: [
