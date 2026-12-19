@@ -31,8 +31,8 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
   const project = id && projects[id];
   const t = (r: string, e: string) => ru ? r : e;
   const home = (payHost ? site : "") + path(ru);
-  const all = t("Все проекты", "All projects");
-  const catalog = (id ? home : "") + "#projects";
+  const all = t("Все решения", "All solutions");
+  const catalog = (id ? home : "") + "#solutions";
   const alternate = id === "pay" && !payHost ? path(!ru) + "pay/" : path(!ru, id);
   const url = (key: Id) => key === "pay" ? paySite + path(ru) : home + key + "/";
   const visible = ids.filter(key => filter === "all" || projects[key].category === filter);
@@ -83,7 +83,7 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
         <a className="language" href={alternate} hrefLang={t("en", "ru")}
           aria-label={t("Switch to English", "Переключить на русский")}>{t("EN", "RU")}</a>
         <button className={cn(menu.burger, {[menu.active]: open})} aria-expanded={open}
-          aria-label={t("Меню проектов", "Project menu")} onClick={() => setOpen(!open)}>
+          aria-label={t("Меню решений", "Solutions menu")} onClick={() => setOpen(!open)}>
           <span/><span/>
         </button>
         <a className="button launch" href={telegram} {...external}
@@ -97,7 +97,7 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
             <a href="#contacts">{t("Контакты", "Contact")}</a>
           </div>
           <div className="nav-projects">{ids.map(key =>
-            <a key={key} href={url(key)}><Wordmark product={projects[key]}/></a>
+            <a key={key} href={url(key)}>{projects[key].name}</a>
           )}</div>
         </div>
       </nav>}
@@ -117,13 +117,13 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
                     "Send money, exchange currencies and request payments in Telegram.")
                 : t("Платежи, блокчейн, VPN, почта и игры в Telegram.",
                     "Payments, blockchain, VPN, email and games in Telegram.")}</p>
-              {actions || <a className="button explore" href="#projects" onClick={() => setFilter("all")}>
+              {actions || <a className="button explore" href="#solutions" onClick={() => setFilter("all")}>
                 <span>{all} ↓</span>
               </a>}
             </div>
             <Figures/>
             <Scroll className={main.scroll} title={project ? t("Возможности", "Features") : all}
-              onScroll={() => document.getElementById(project ? "features" : "projects")?.scrollIntoView()}/>
+              onScroll={() => document.getElementById(project ? "features" : "solutions")?.scrollIntoView()}/>
           </div>
         </section>
       ) : (
@@ -165,13 +165,14 @@ export default function Network({id, language = "ru"}: {id?: Id; language?: "ru"
             )}</div>
           </section>
           <section className="section related">
-            <h2 className="h2">{t("Другие проекты", "Related projects")}</h2>
+            <h2 className="h2">{t("Связанные решения", "Related solutions")}</h2>
             {cards(project.related)}
           </section>
         </> : <>
-          <section id="projects" className="section">
+          <section id="solutions" className="section">
+            <span id="projects" className="sr" aria-hidden="true"/>
             <div className="toolbar">
-              <h2 className="h2">{t("Проекты", "Projects")}</h2>
+              <h2 className="h2">{t("Решения", "Solutions")}</h2>
               <div className="filters" role="group" aria-label={t("Категория", "Category")}>
                 {(["all", ...Object.keys(categories)] as Filter[]).map(key =>
                   <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>

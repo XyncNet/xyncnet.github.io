@@ -28,7 +28,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .language { padding: 10px 24px; font-size: 16px }
 .launch { margin-left: 26px }
 .launch:is(:hover,:focus-visible) { margin-left: 24px }
-.language:hover, .nav-links a:hover, footer a:hover, .back:hover { color: #54c310 }
+.language:hover, .directory a:hover, footer a:hover, .back:hover { color: #54c310 }
 .directory {
   position: absolute; inset: 100% 0 auto; background: #151515;
   max-height: calc(100dvh - 150px); overflow-y: auto;
@@ -39,8 +39,8 @@ header:has(.directory) { background: #151515 }
   display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px;
 }
 .nav-projects, .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px }
-.nav-projects { margin-top: 36px }
-.nav-projects a { width: fit-content }
+.nav-projects { margin-top: 28px; gap: 16px 32px; border-top: 1px solid #303030; padding-top: 28px }
+.nav-projects a { width: fit-content; font: 700 20px/1.5 Inter, sans-serif; transition: color .2s }
 .network-main { position: relative; isolation: isolate }
 .network-main img { margin: 0 auto; height: auto; pointer-events: none }
 .network-main .container > [aria-hidden] { pointer-events: none; mask-image: linear-gradient(black 78%, transparent 97%); }
@@ -114,12 +114,12 @@ details p { padding: 20px 32px 0 0 }
   .split li { gap: 18px }
   summary.h4 { font-size: 20px; line-height: 26px }
   .foot, .legal { flex-direction: column; align-items: start }
-  .nav-projects { gap: 18px }
+  .nav-projects { gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)) }
   .actions { padding: 0 5px }
   .actions .button span { font-size: 13px }
 }
 @media (max-width: 639px) {
-  .cards, .nav-projects { grid-template-columns: 1fr }
+  .cards { grid-template-columns: 1fr }
 }
 @media (max-width: 380px) {
   header > .container-wide { padding: 0 10px }

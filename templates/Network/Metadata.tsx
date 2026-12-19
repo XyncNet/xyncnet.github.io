@@ -22,8 +22,8 @@ export default function Metadata({id, ru}: {id?: Id; ru: boolean}) {
     ? "Платежи, блокчейн, VPN и сервисы в Telegram"
     : "Payments, blockchain, VPN and Telegram services"));
   const description = project?.intro[i] || (ru
-    ? "Все проекты Xync Network. Откройте XyncPay, найдите банкомат в Таиланде, создайте почту @xync.net или настройте VPN через Россию и Финляндию."
-    : "Browse Xync Network projects. Launch XyncPay, find an ATM in Thailand, create an @xync.net mailbox or set up a VPN with Russian and Finnish servers.");
+    ? "Все решения Xync Network. Откройте XyncPay, найдите банкомат в Таиланде, создайте почту @xync.net или настройте VPN через Россию и Финляндию."
+    : "Explore Xync Network solutions. Launch XyncPay, find an ATM in Thailand, create an @xync.net mailbox or set up a VPN with Russian and Finnish servers.");
   const organization = {
     "@type": "Organization", "@id": site + "/#organization", name: "Xync Network", url: site + "/",
     logo: site + "/images/xync-net-white.svg", email: "support@xync.net",

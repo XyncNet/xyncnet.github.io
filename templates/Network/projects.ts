@@ -175,7 +175,7 @@ export const projects: Record<Id, Project> = {
   ai: {
     name: "XyncAI", category: "tech", figure: 7, color: "#C193FF",
     summary: ["Единый чат и выбор языковых моделей", "One chat with a choice of language models"],
-    intro: ["Планируем объединить языковые модели разных провайдеров в одном чате. Проект на стадии планирования. Чат, каталог и API пока недоступны.", "We plan to bring multiple language model providers into one chat. The project is in planning. Chat, catalog and API access are not yet available."],
+    intro: ["Планируем объединить языковые модели разных провайдеров в одном чате. Чат, каталог и API пока недоступны.", "We plan to bring multiple language model providers into one chat. Chat, catalog and API access are not yet available."],
     features: [
       [["Каталог моделей", "Model catalog"], ["Хотим показывать возможности и стоимость моделей рядом, включая доступные бесплатные варианты.", "We plan to show capabilities and pricing side by side, including available free options."]],
       [["Общий чат", "A shared chat interface"], ["В одном интерфейсе можно будет выбирать модель под задачу, от перевода письма до разбора кода.", "Choose a model for each task, from translating email to reviewing code, in the same interface."]],
@@ -187,7 +187,7 @@ export const projects: Record<Id, Project> = {
       ["Затем выбрать модель и отправить вопрос в чат. До отправки будет видно, кто обрабатывает запрос.", "Choose a model and ask a question. The provider will be visible before you send."],
       ["Чтобы сравнить ответы, можно будет выбрать другую модель и повторить запрос.", "To compare answers, switch models and repeat the request."],
     ],
-    actions: [["#guide", "Планы проекта", "Explore the plan"]],
+    actions: [["#guide", "Планы XyncAI", "Explore the plan"]],
     related: ["ls", "mail", "net"],
   },
 };
