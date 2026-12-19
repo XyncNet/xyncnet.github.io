@@ -7,9 +7,7 @@ import Item from "@/templates/TechnologyPage/Faq/Item";
 
 import { useTranslation } from "@/contexts/LanguageContext";
 
-// Вход и регистрация ящика — в Xync Pay: виджет Telegram работает только на домене бота (pay.xync.net),
-// поэтому все кнопки лендинга ведут на pay.xync.net/mail (вошёл → /settings/mail, иначе виджет входа).
-const LOGIN_URL = "https://pay.xync.net/mail";
+const LOGIN_URL = "https://app.xync.net/mail";
 const BOT_URL = "https://t.me/XyncPayBot?startapp";
 
 const NAMES = ["alex", "maria", "trader", "anna.k", "max", "crypto.pro"];

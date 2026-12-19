@@ -1,78 +1,24 @@
-import Document, {
-    Html,
-    Head,
-    Main,
-    NextScript,
-    DocumentContext,
-} from "next/document";
+import {Html, Head, Main, NextScript} from "next/document";
 
-class MyDocument extends Document {
-    static async getInitialProps(ctx: DocumentContext) {
-        const initialProps = await Document.getInitialProps(ctx);
-        return { ...initialProps };
-    }
-
-    render() {
-        return (
-            <Html>
-                <Head>
-                    <meta
-                        content="Global payment systems aggregator: Bank & Crypto"
-                        name="Xync Network"
-                    />
-                    <meta
-                        content="Xync Network: XyncPAY"
-                        property="og:title"
-                    />
-                    <meta
-                        content="Xync PAY Global payment systems aggregator: Bank & Crypto"
-                        property="og:description"
-                    />
-                    <meta
-                        content="%PUBLIC_URL%/fb-og-image.png"
-                        property="og:image"
-                    />
-                    <meta
-                        property="og:url"
-                        content="https://xync.net"
-                    />
-                    <meta
-                        property="og:site_name"
-                        content="Xync Network: XyncPAY"
-                    />
-                    <meta
-                        content="Xync Network"
-                        property="twitter:title"
-                    />
-                    <meta
-                        content="XyncPAY: Global payment systems aggregator: Bank & Crypto"
-                        property="twitter:description"
-                    />
-                    <meta
-                        content="%PUBLIC_URL%/twitter-card.png"
-                        property="twitter:image"
-                    />
-                    <meta property="og:type" content="Article" />
-                    <meta content="summary" name="twitter:card" />
-                    <meta name="twitter:site" content="@xyncnet" />
-                    <meta name="twitter:creator" content="@xyncnet" />
-                    <meta property="fb:admins" content="132951670226590" />
-                    {/*<meta name="viewport" content="width=device-width, initial-scale=1"/> #todo how to replace it to _app.tsx*/}
-                    <meta name="theme-color" content="#000000" />
-                    <meta name="msapplication-TileColor" content="#da532c" />
-                    <meta name="theme-color" content="#ffffff" />
-                    <link
-                        href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&family=Karla:wght@400;500;800&display=swap"
-                        rel="stylesheet"
-                    />
-                </Head>
-                <body className="app">
-                    <Main />
-                    <NextScript />
-                </body>
-            </Html>
-        );
-    }
+export default function Document() {
+  return (
+    <Html lang="ru">
+      <Head>
+        {process.env.NEXT_PUBLIC_PAY_SITE === "1" && (
+          <script dangerouslySetInnerHTML={{__html: `
+            // Telegram still opens older menu buttons at the former Mini App URL.
+            if (/(?:^|[?#&])tgWebApp/.test(location.search + location.hash)) {
+              var wallet = false;
+              try { wallet = Boolean(localStorage.getItem("w3")); } catch {}
+              location.replace((wallet ? "/legacy.html" : "https://app.xync.net/") + location.search + location.hash);
+            }
+          `}}/>
+        )}
+        <meta name="theme-color" content="#06070b"/>
+        <link rel="icon" type="image/svg+xml" href="/network/x.svg"/>
+        <link rel="preload" href="/network/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
+      </Head>
+      <body><Main/><NextScript/></body>
+    </Html>
+  );
 }
-
-export default MyDocument;

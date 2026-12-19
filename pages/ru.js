@@ -1,13 +1,5 @@
-import { useEffect } from 'react'
-import { useRouter } from 'next/router'
+import Network from "@/templates/Network";
 
-export default function RuPage() {
-    const router = useRouter()
-
-    useEffect(() => {
-        localStorage.setItem('locale', 'ru')
-        router.replace('/')
-    }, [router])
-
-    return <div>Переключение на русский язык...</div>
+export default function Russian() {
+  return <Network language="ru"/>;
 }

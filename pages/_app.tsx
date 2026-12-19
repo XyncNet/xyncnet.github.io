@@ -1,16 +1,6 @@
 import type {AppProps} from "next/app";
-import {ParallaxProvider} from "react-scroll-parallax";
-import "../styles/app.sass";
-import {LanguageProvider} from "@/contexts/LanguageContext";
+import "../styles/network.css";
 
-function MyApp({Component, pageProps}: AppProps) {
-    return (
-        <LanguageProvider>
-            <ParallaxProvider>
-                <Component {...pageProps} />
-            </ParallaxProvider>
-        </LanguageProvider>
-    );
+export default function App({Component, pageProps}: AppProps) {
+  return <Component {...pageProps}/>;
 }
-
-export default MyApp;

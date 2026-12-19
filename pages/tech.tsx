@@ -1,8 +1,5 @@
-import type { NextPage } from "next";
-import TechnologyPage from "@/templates/TechnologyPage";
+import Network from "@/templates/Network";
 
-const Home: NextPage = () => {
-    return <TechnologyPage />;
-};
-
-export default Home;
+export default function Technology() {
+  return <Network id="net"/>;
+}

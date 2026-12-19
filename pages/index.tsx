@@ -1,8 +1,5 @@
-import type { NextPage } from "next";
-import HomePage from "@/templates/HomePage";
+import Network from "@/templates/Network";
 
-const Home: NextPage = () => {
-    return <HomePage />;
-};
-
-export default Home;
+export default function Home() {
+  return <Network id={process.env.NEXT_PUBLIC_PAY_SITE === "1" ? "pay" : undefined}/>;
+}
